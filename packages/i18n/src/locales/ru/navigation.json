@@ -7,28 +7,28 @@
     }
   },
   "sidebar": {
-    "stickies": "Стикеры",
+    "stickies": "Stickies",
     "your_work": "Ваша работа",
     "projects": "Проекты",
     "pages": "Страницы",
     "new_work_item": "Новый рабочий элемент",
     "home": "Главная",
     "inbox": "Входящие",
-    "workspace": "Рабочие пространства",
+    "workspace": "Рабочее пространство",
     "views": "Представления",
     "analytics": "Аналитика",
     "work_items": "Рабочие элементы",
     "cycles": "Циклы",
     "modules": "Модули",
-    "intake": "Предложения",
+    "intake": "Intake",
     "drafts": "Черновики",
     "favorites": "Избранное",
     "pro": "Pro",
-    "upgrade": "Обновить",
-    "pi_chat": "AI Чат",
+    "upgrade": "Улучшить",
+    "pi_chat": "Plane AI",
     "epics": "Эпики",
-    "upgrade_plan": "Апгрейд план",
-    "plane_pro": "Плейн Про",
-    "business": "Бизнес"
+    "upgrade_plan": "Улучшить план",
+    "plane_pro": "Plane Pro",
+    "business": "Business"
   }
 }

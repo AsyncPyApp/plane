@@ -20,8 +20,23 @@ i18nInstance
   .use(initReactI18next)
   .use(resourcesToBackend((language: string, namespace: string) => import(`../locales/${language}/${namespace}.json`)));
 
-const initialLng =
-  typeof window !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) || FALLBACK_LANGUAGE : FALLBACK_LANGUAGE;
+const MIGRATION_KEY = "planeRuDefaultApplied";
+
+function resolveInitialLanguage(): string {
+  if (typeof window === "undefined") return FALLBACK_LANGUAGE;
+
+  // Одноразово переключаем инстанс на русский (старые сессии с en)
+  if (!localStorage.getItem(MIGRATION_KEY)) {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, FALLBACK_LANGUAGE);
+    localStorage.setItem(MIGRATION_KEY, "1");
+  }
+
+  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  const supported = SUPPORTED_LANGUAGES.some((l) => l.value === stored);
+  return supported && stored ? stored : FALLBACK_LANGUAGE;
+}
+
+const initialLng = resolveInitialLanguage();
 
 export const initPromise = i18nInstance
   .init({
